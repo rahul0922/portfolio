@@ -57,6 +57,9 @@
             video.addEventListener('pause', handleStateChange);
             video.addEventListener('ended', handleStateChange);
             video.addEventListener('volumechange', handleStateChange);
+
+            // Check immediately on bind
+            handleStateChange();
         }
 
         // Initial scan
@@ -76,6 +79,13 @@
         });
 
         observer.observe(document.body, { childList: true, subtree: true });
+
+        // Reset wasAudioPlaying on manual sound toggle
+        document.querySelectorAll('.js-footer_sound').forEach(btn => {
+            btn.addEventListener('click', () => {
+                wasAudioPlaying = false;
+            });
+        });
     }
 
     // Run on init

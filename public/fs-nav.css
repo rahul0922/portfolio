@@ -2,6 +2,10 @@
    Hybrid Capsule & Responsive Mobile Overlay Navigation Styles
    ========================================================================== */
 
+:root {
+    --hud-mono: 'Courier New', Courier, monospace;
+}
+
 /* ----------------------------------------------------
    1. Desktop Capsule Positioning & Overrides
    ---------------------------------------------------- */
@@ -664,4 +668,102 @@
 }
 .footer-socials a:hover {
     color: #eb5939 !important;
+}
+
+.grain-overlay {
+    opacity: 0.008 !important;
+}
+
+/* ==========================================================================
+   10. Case Study Full-Page Video Audio & Playback Controls
+   ========================================================================== */
+.video-wrapper {
+    position: relative;
+}
+
+.video-wrapper video {
+    cursor: pointer;
+}
+
+.video-wrapper:fullscreen {
+    max-width: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    background: #000;
+}
+
+.video-wrapper:fullscreen video {
+    object-fit: contain;
+}
+
+.case-video-controls {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 20;
+}
+
+.case-video-btn {
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    border-radius: 999px;
+    background: rgba(10, 10, 12, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ebdcb9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.case-video-btn:hover {
+    background: rgba(20, 20, 24, 0.9);
+    border-color: rgba(255, 255, 255, 0.38);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.case-video-btn:focus-visible {
+    outline: 2px solid #eb5939;
+    outline-offset: 2px;
+}
+
+.case-video-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.case-video-sound-btn {
+    padding: 0 14px 0 11px;
+}
+
+.case-video-sound-btn.is-muted {
+    border-color: rgba(235, 89, 57, 0.65);
+    color: #ffffff;
+}
+
+.case-video-sound-btn.is-muted:hover {
+    background: rgba(235, 89, 57, 0.9);
+    border-color: #eb5939;
+}
+
+.case-video-sound-btn:not(.is-muted) svg {
+    color: #eb5939;
 }
